@@ -24,8 +24,13 @@ environment (pip install pyserial).
 
 The serial port is auto-detected (first /dev/cu.usbmodem* or
 /dev/ttyACM*).  Set SERIAL_PORT in the python file to override it,
-e.g. "COM10" on Windows.  If the port cannot be opened, the reason is
-shown in quisk's status line and the LO is simply not controlled.
+e.g. "COM10" on Windows.
+
+Plug in the Pico before starting quisk.  If no port is auto-detected,
+the hardware file raises PortNotOpenError and quisk will not start
+properly.  If a port is found but cannot be opened (e.g. another program
+is using it), the reason is shown in quisk's status line and the LO is
+not controlled.
 
 At startup the Pico is set to the configured fixed VFO frequency.
 
@@ -34,4 +39,5 @@ but when reading from a sound card, it does not appear to correctly
 process IQ data.  Quisk does and so does gnuradio, so I did not
 further investigate.
 
-Strong local medium wave AM stations are the easiest to receive.
+Strong local medium wave AM stations are the easiest to receive.  FT8
+on the 40m band has also been received with the macOS setup above.
